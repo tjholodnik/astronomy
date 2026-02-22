@@ -1,0 +1,36 @@
+[project]
+name = "astro"
+version = "0.1.0"
+description = "Astronomy visualization: sky view and solar system plots"
+authors = [
+    {name = "tjh"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    "astropy>=7.0",
+    "astroquery>=0.4.7",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "streamlit>=1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyterlab>=4.0",
+    "ipykernel>=6.0",
+    "pytest>=8.0",
+]
+
+[tool.poetry]
+packages = [{include = "astro", from = "src"}]
+
+[tool.poetry.group.dev.dependencies]
+jupyterlab = ">=4.0"
+ipykernel = ">=6.0"
+pytest = ">=8.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
